@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Video Editing — Sanchita</title>
+  <meta name="description" content="Short-form video edits by Sanchita for @editsogoated and @founderspawn: cinematic character edits, gaming and story-driven shorts." />
+  <meta name="theme-color" content="#0a0a0b" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0b'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Impact,Anton,sans-serif' font-size='42' fill='%23edebe6'%3ES%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="mark">S.</a>
+  <ul>
+    <li class="hide-sm"><a href="index.html#about">About</a></li>
+    <li><a href="index.html#work">Work</a></li>
+    <li><a href="video.html" aria-current="page">Video</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="hero v-hero" style="min-height:auto">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="issue fade-in" style="animation-delay:.2s">
+    <span>Video — Vol. 01</span>
+    <span>Short-form · 9:16</span>
+    <span>12 selected edits</span>
+  </div>
+  <h1 class="hero-title" aria-label="Edits" data-split>Edits</h1>
+  <div class="v-intro fade-in" style="animation-delay:.9s">
+    <p>Cinematic character edits, gaming moments and story-driven shorts, cut for the scroll. Hover to preview, click to watch the full edit.</p>
+    <p>From two channels I edit for: <b>@editsogoated</b> (film, TV and sport) and <b>@founderspawn</b> (gaming and brainrot comedy).</p>
+  </div>
+</header>
+
+<div class="filters fade-in" style="animation-delay:1.1s" role="group" aria-label="Filter by channel">
+  <button class="on" data-f="all">All</button>
+  <button data-f="editsogoated">@editsogoated</button>
+  <button data-f="founderspawn">@founderspawn</button>
+</div>
+
+<main class="grid" id="grid"></main>
+
+<section class="block contact" style="padding-top:0">
+  <div class="kicker rv"><span>Need edits?</span><span>Reels, shorts, ads</span></div>
+  <h2 class="h-display rv">Let's<br /><em>cut something.</em></h2>
+  <a class="mail rv d1" href="mailto:sanchitas1607@gmail.com">sanchitas1607@gmail.com</a>
+  <div class="links rv d2">
+    <a class="btn" href="https://wa.me/918130062362" target="_blank" rel="noopener">WhatsApp <span>↗</span></a>
+    <a class="btn" href="https://www.youtube.com/@editsogoated" target="_blank" rel="noopener">@editsogoated <span>↗</span></a>
+    <a class="btn" href="https://www.youtube.com/@founderspawn" target="_blank" rel="noopener">@founderspawn <span>↗</span></a>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Sanchita</span>
+  <a href="index.html">← Marketing &amp; AI work</a>
+  <a href="#">Back to top ↑</a>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Video player">
+  <button class="close">Close ✕</button>
+  <div class="player"></div>
+  <a class="yt" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+</div>
+
+<script src="edits.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
