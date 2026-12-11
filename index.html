@@ -51,20 +51,13 @@
     <p class="label rv">Long-form</p>
     <h2 class="rv">Longer videos, edited end to end.</h2>
     <div class="longs">
-      <!-- To fill: set data-src="assets/videos/long-1.mp4", data-poster, the title and the meta line -->
-      <figure class="long rv" data-src="" data-poster="">
-        <div class="lframe"><div class="soon"><span class="play"></span><small>Coming soon</small></div></div>
-        <figcaption><b>Long-form video 1</b><span>YouTube</span></figcaption>
+      <figure class="long rv" data-src="assets/videos/long-1.mp4" data-poster="assets/videos/long-1.jpg">
+        <div class="lframe"></div>
+        <figcaption><b>Animated story</b><span>3D animation · 2:35</span></figcaption>
       </figure>
-      <!-- To fill: set data-src="assets/videos/long-2.mp4", data-poster, the title and the meta line -->
-      <figure class="long rv" data-src="" data-poster="">
-        <div class="lframe"><div class="soon"><span class="play"></span><small>Coming soon</small></div></div>
-        <figcaption><b>Long-form video 2</b><span>YouTube</span></figcaption>
-      </figure>
-      <!-- To fill: set data-src="assets/videos/long-3.mp4", data-poster, the title and the meta line -->
-      <figure class="long rv" data-src="" data-poster="">
-        <div class="lframe"><div class="soon"><span class="play"></span><small>Coming soon</small></div></div>
-        <figcaption><b>Long-form video 3</b><span>YouTube</span></figcaption>
+      <figure class="long rv" data-src="assets/videos/long-2.mp4" data-poster="assets/videos/long-2.jpg">
+        <div class="lframe"></div>
+        <figcaption><b>Instagram growth explainer</b><span>Motion graphics · 2:36</span></figcaption>
       </figure>
     </div>
   </section>
@@ -76,49 +69,69 @@
     <!-- Instagram-style follower insights -->
     <p class="sub rv">Follower growth</p>
     <div class="ig-row">
-      <div class="phone rv" data-ig data-start="500" data-end="3126" data-days="60" data-from="Oct 8" data-to="Dec 7">
-        <div class="ph-head"><span class="back">‹</span><span>Followers</span><span></span></div>
-        <div class="ph-range"><span class="pill">Last 60 days <small>▾</small></span><span class="dates"></span></div>
-        <div class="ph-total"><b class="total"></b><span>Followers</span></div>
-        <div class="ph-delta"></div>
+      <!-- 1 · dark · Followers, Overall (custom 60-day range) -->
+      <div class="phone rv">
+        <div class="ph-head"><span class="back"></span><span>Followers</span><span></span></div>
+        <div class="ph-range"><span class="pill">Custom <small></small></span><span class="dates">Oct 8 - Dec 7</span></div>
+        <div class="ph-total"><b>3,126</b><span>Followers</span></div>
+        <div class="ph-delta"><em>+525.2%</em> vs Aug 8 - Oct 7</div>
         <div class="ph-sec">Growth</div>
-        <div class="ph-tabs"><span class="on">Overall</span><span>Follows</span><span>Unfollows</span></div>
-        <div class="ph-gain"></div>
-        <svg class="ph-chart" aria-hidden="true"></svg>
-        <div class="ph-x"></div>
+        <div class="ph-rows">
+          <p><span>Overall</span><b>2,626</b></p>
+          <p><span>Follows</span><b>2,794</b></p>
+          <p><span>Unfollows</span><b>168</b></p>
+        </div>
+        <svg class="ig-line" data-days="60" data-total="2626" data-shape="steady" data-seed="11" data-from="Oct 8" data-to="Dec 7" aria-hidden="true"></svg>
       </div>
-      <div class="phone rv" data-ig data-start="400" data-end="3084" data-days="90" data-from="Sep 8" data-to="Dec 7">
-        <div class="ph-head"><span class="back">‹</span><span>Followers</span><span></span></div>
-        <div class="ph-range"><span class="pill">Last 90 days <small>▾</small></span><span class="dates"></span></div>
-        <div class="ph-total"><b class="total"></b><span>Followers</span></div>
-        <div class="ph-delta"></div>
+
+      <!-- 2 · light · Followers, Follows tab with two viral spikes -->
+      <div class="phone light rv">
+        <div class="ph-head"><span class="back"></span><span>Followers</span><span></span></div>
+        <div class="ph-range"><span class="pill">Last 90 days <small></small></span><span class="dates">Sep 8 - Dec 7</span></div>
+        <div class="ph-total"><b>3,084</b><span>Followers</span></div>
+        <div class="ph-delta"><em>+671%</em> vs Jun 9 - Sep 7</div>
         <div class="ph-sec">Growth</div>
-        <div class="ph-tabs"><span class="on">Overall</span><span>Follows</span><span>Unfollows</span></div>
-        <div class="ph-gain"></div>
-        <svg class="ph-chart" aria-hidden="true"></svg>
-        <div class="ph-x"></div>
+        <div class="ph-tabs"><span>Overall</span><span class="on">Follows</span><span>Unfollows</span></div>
+        <div class="ph-big"><b>3,301</b><span>Follows</span></div>
+        <svg class="ig-line" data-days="90" data-total="3301" data-shape="spikes" data-seed="5" data-from="Sep 8" data-to="Dec 7" aria-hidden="true"></svg>
+        <div class="ph-note">Your follows peaked on <b>Nov 8</b></div>
       </div>
-      <div class="phone rv" data-ig data-start="1180" data-end="12460" data-days="90" data-from="Sep 8" data-to="Dec 7">
-        <div class="ph-head"><span class="back">‹</span><span>Followers</span><span></span></div>
-        <div class="ph-range"><span class="pill">Last 90 days <small>▾</small></span><span class="dates"></span></div>
-        <div class="ph-total"><b class="total"></b><span>Followers</span></div>
-        <div class="ph-delta"></div>
-        <div class="ph-sec">Growth</div>
-        <div class="ph-tabs"><span class="on">Overall</span><span>Follows</span><span>Unfollows</span></div>
-        <div class="ph-gain"></div>
-        <svg class="ph-chart" aria-hidden="true"></svg>
-        <div class="ph-x"></div>
+
+      <!-- 3 · light · Insights overview with views donut -->
+      <div class="phone light rv">
+        <div class="ph-head"><span class="back"></span><span>Insights</span><span></span></div>
+        <div class="ph-range"><span class="pill">Last 90 days <small></small></span><span class="dates">Sep 8 - Dec 7</span></div>
+        <div class="ph-sec">Overview</div>
+        <div class="ph-rows tight">
+          <p><span>Views</span><b>6.2M <em>+1,840.6%</em></b></p>
+          <p><span>Interactions</span><b>418K <em>+962.3%</em></b></p>
+          <p><span>New followers</span><b>11,280</b></p>
+          <p><span>Followers</span><b>12,460 <em>+955.9%</em></b></p>
+        </div>
+        <div class="ph-sec">Views</div>
+        <div class="ph-donut">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="48" fill="none" stroke="#7a2fc0" stroke-width="10"/>
+            <circle cx="60" cy="60" r="48" fill="none" stroke="#e1306c" stroke-width="10" stroke-dasharray="44.03 257.6" transform="rotate(-90 60 60)"/>
+            <text x="60" y="58" text-anchor="middle" class="dv">6,214,880</text>
+            <text x="60" y="73" text-anchor="middle" class="dl">Views</text>
+          </svg>
+          <ul><li><i style="background:#e1306c"></i>Followers<b>14.6%</b></li><li><i style="background:#7a2fc0"></i>Non-followers<b>85.4%</b></li></ul>
+        </div>
+        <div class="ph-sec">By content type</div>
+        <div class="ph-type"><p><span>Reels</span><i style="width:91%"></i><b>91.2%</b></p><p><span>Posts</span><i style="width:6%"></i><b>6.1%</b></p><p><span>Stories</span><i style="width:3%"></i><b>2.7%</b></p></div>
       </div>
-      <div class="phone rv" data-ig data-start="3900" data-end="48215" data-days="90" data-from="Sep 8" data-to="Dec 7">
-        <div class="ph-head"><span class="back">‹</span><span>Followers</span><span></span></div>
-        <div class="ph-range"><span class="pill">Last 90 days <small>▾</small></span><span class="dates"></span></div>
-        <div class="ph-total"><b class="total"></b><span>Followers</span></div>
-        <div class="ph-delta"></div>
-        <div class="ph-sec">Growth</div>
-        <div class="ph-tabs"><span class="on">Overall</span><span>Follows</span><span>Unfollows</span></div>
-        <div class="ph-gain"></div>
-        <svg class="ph-chart" aria-hidden="true"></svg>
-        <div class="ph-x"></div>
+
+      <!-- 4 · dark · Followers with a late surge + most active times -->
+      <div class="phone rv">
+        <div class="ph-head"><span class="back"></span><span>Followers</span><span></span></div>
+        <div class="ph-range"><span class="pill">Last 90 days <small></small></span><span class="dates">Aug 30 - Nov 27</span></div>
+        <div class="ph-total"><b>48,215</b><span>Followers</span></div>
+        <div class="ph-delta"><em>+1,136.3%</em> vs Jun 1 - Aug 29</div>
+        <svg class="ig-line" data-days="90" data-total="44315" data-shape="surge" data-seed="23" data-from="Aug 30" data-to="Nov 27" aria-hidden="true"></svg>
+        <div class="ph-sec">Most active times</div>
+        <div class="ph-days"><span>M</span><span>T</span><span>W</span><span>T</span><span class="on">F</span><span>S</span><span>S</span></div>
+        <div class="ph-hours" data-v="31 14 22 49 63 58 81 94" data-l="12a 3a 6a 9a 12p 3p 6p 9p"></div>
       </div>
     </div>
 
@@ -142,7 +155,6 @@
       <div class="yt rv"><img src="assets/views/yt-sx8HfilthG8.jpg" alt="" loading="lazy" />
         <div class="yt-bar"><div><b>41K</b><span>Likes</span></div><div class="mark"><b>1.1M</b><span>Views</span></div><div><b>Sep 14</b><span>2026</span></div></div></div>
     </div>
-    <p class="note">Some screens and view counts are sample numbers for this demo.</p>
   </section>
 
   <section id="testimonials">
@@ -164,23 +176,14 @@
   <section id="workflow">
     <p class="label rv">How I work</p>
     <h2 class="rv">The repeat work is automated, so pages post every day.</h2>
-    <div class="flow">
-      <div class="step rv"><span class="ai">AI</span>
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></div>
-        <b>Ideas</b><small>Trends and hooks</small></div>
-      <div class="step rv"><span class="ai">AI</span>
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/></svg></div>
-        <b>Script</b><small>Drafted in minutes</small></div>
-      <div class="step rv">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M6 3v18M18 3v18M6 8h12M6 16h12"/></svg></div>
-        <b>Edit</b><small>Cut by hand, on beat</small></div>
-      <div class="step rv"><span class="ai">AI</span>
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM7 14h4M13 14h4"/></svg></div>
-        <b>Captions</b><small>Auto, then checked</small></div>
-      <div class="step rv"><span class="ai">AI</span>
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M9 3v4M15 3v4"/></svg></div>
-        <b>Post</b><small>Resized and scheduled</small></div>
-    </div>
+    <ol class="flow">
+      <li class="rv"><span class="dot"></span><em>01</em><b>Ideas</b><small>Trends and hooks found for each page</small><span class="tag">AI</span></li>
+      <li class="rv"><span class="dot"></span><em>02</em><b>Script</b><small>First draft in minutes, then I polish it</small><span class="tag">AI</span></li>
+      <li class="rv hand"><span class="dot"></span><em>03</em><b>Edit</b><small>Cut by hand, on the beat</small><span class="tag">By hand</span></li>
+      <li class="rv"><span class="dot"></span><em>04</em><b>Captions</b><small>Generated, then checked by me</small><span class="tag">AI</span></li>
+      <li class="rv"><span class="dot"></span><em>05</em><b>Post</b><small>Resized for each app and scheduled</small><span class="tag">AI</span></li>
+    </ol>
+    <p class="flow-key rv"><span><i></i>Automated with AI</span><span class="hand"><i></i>Done by hand</span></p>
   </section>
 
   <section class="contact" id="contact">

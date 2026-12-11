@@ -10,48 +10,59 @@
   );
   document.querySelectorAll(".rv").forEach((el) => io.observe(el));
 
-  // Instagram-style follower charts (sample curve between the start and end counts).
+  // Instagram-style insight screens: daily charts (spiky, like real Insights), status bars, hour bars.
   const fmt = (n) => n.toLocaleString("en-US");
-  document.querySelectorAll("[data-ig]").forEach((ph, k) => {
-    const a = +ph.dataset.start, b = +ph.dataset.end, days = +ph.dataset.days;
-    let seed = 7 + k * 13;
-    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-    const pts = [];
-    for (let d = 0; d <= days; d++) {
-      const t = d / days;
-      const ease = t * t * (3 - 2 * t);           // smooth S-curve
-      const wob = d === 0 || d === days ? 0 : (rnd() - 0.5) * 0.035;
-      pts.push(a + (b - a) * Math.min(1, Math.max(0, ease + wob * t)));
+  const mkRnd = (seed) => () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const spike = (d, at, h, k) => (d < at ? 0 : h * Math.pow(k, d - at));
+  const shapes = {
+    steady: (t, d, r) => 0.5 + 0.9 * t + 0.22 * Math.sin((d * 2 * Math.PI) / 7) + (r() - 0.5) * 0.75 + (r() < 0.07 ? r() * 1.5 : 0),
+    spikes: (t, d, r) => 0.32 + (r() - 0.5) * 0.3 + spike(d, 22, 7, 0.5) + spike(d, 61, 13, 0.56) + (r() < 0.05 ? r() * 1.1 : 0),
+    surge: (t, d, r) => 0.22 + 3.4 * t ** 3 + (r() - 0.5) * (0.25 + 0.9 * t) + spike(d, 71, 4.5, 0.45),
+  };
+  const nice = (v) => {
+    const p = 10 ** Math.floor(Math.log10(v));
+    return [1, 2, 2.5, 5, 10].map((m) => m * p).find((s) => s >= v);
+  };
+  const day = (from, i) => {
+    const d = new Date(from + " 2026"); d.setDate(d.getDate() + i);
+    return d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  };
+  document.querySelectorAll(".ig-line").forEach((svg) => {
+    const days = +svg.dataset.days, total = +svg.dataset.total, r = mkRnd(+svg.dataset.seed);
+    const w = Array.from({ length: days }, (_, d) => Math.max(0.04, shapes[svg.dataset.shape](d / (days - 1), d, r)));
+    const sum = w.reduce((a, b) => a + b, 0);
+    const raw = w.map((v) => (v / sum) * total), vals = raw.map(Math.floor);
+    let left = total - vals.reduce((a, b) => a + b, 0);
+    raw.map((v, i) => [v - Math.floor(v), i]).sort((a, b) => b[0] - a[0]).slice(0, left).forEach(([, i]) => vals[i]++);
+    const peak = vals.indexOf(Math.max(...vals));
+    const step = nice(vals[peak] / 2), top = step * 2;
+    const W = 230, H = 88, T = 6, R = 30;
+    const x = (i) => (i / (days - 1)) * W, y = (v) => T + H - (v / top) * H;
+    const path = vals.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(" ");
+    const lbl = (g) => (g >= 1000 ? +(g / 1000).toFixed(1) + "K" : g);
+    let out = [0, step, top].map((g) =>
+      `<line x1="0" x2="${W}" y1="${y(g)}" y2="${y(g)}" style="stroke:var(--grid)"/><text x="${W + 5}" y="${y(g) + 3}">${lbl(g)}</text>`).join("");
+    out += `<path d="${path}" fill="none" stroke="#c837ab" stroke-width="1.5" stroke-linejoin="round"/>`;
+    out += `<text x="0" y="${T + H + 16}">${svg.dataset.from}</text><text x="${W}" y="${T + H + 16}" text-anchor="end">${svg.dataset.to}</text>`;
+    if (svg.dataset.shape === "spikes") {
+      const px = x(peak), py = y(vals[peak]), label = `${day(svg.dataset.from, peak)} · ${fmt(vals[peak])}`;
+      const bw = label.length * 6.4 + 14, bx = Math.min(Math.max(px - bw / 2, 0), W - bw);
+      out += `<line x1="${px}" x2="${px}" y1="${py}" y2="${T + H}" style="stroke:var(--sub)" stroke-dasharray="2 2"/>` +
+        `<circle cx="${px}" cy="${py}" r="3" fill="#c837ab" style="stroke:var(--bg)" stroke-width="1.5"/>` +
+        `<rect x="${bx}" y="${py - 25}" width="${bw}" height="19" rx="5" style="fill:var(--chip)"/>` +
+        `<text x="${bx + bw / 2}" y="${py - 11.5}" text-anchor="middle" style="fill:var(--fg);font-weight:600">${label}</text>`;
+      const note = svg.closest(".phone").querySelector(".ph-note b");
+      if (note) note.textContent = day(svg.dataset.from, peak);
     }
-    for (let i = 1; i < pts.length; i++) pts[i] = Math.max(pts[i], pts[i - 1] - 15);
-    pts[pts.length - 1] = b;
-    const W = 250, H = 120, top = 8;
-    const steps = [1000, 2000, 5000, 10000, 20000];
-    const step = steps.find((st) => b / st <= 4) || 20000;
-    const max = Math.ceil((b * 1.08) / step) * step;
-    const x = (i) => (i / days) * W, y = (v) => top + H - (v / max) * H;
-    const lbl = (g) => (g >= 1000 ? g / 1000 + "K" : g);
-    const line = pts.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(" ");
-    const grid = Array.from({ length: max / step }, (_, i) => (i + 1) * step).map((g) =>
-      `<line x1="0" x2="${W}" y1="${y(g)}" y2="${y(g)}" stroke="#262626" stroke-dasharray="3 4"/>` +
-      `<text x="${W + 6}" y="${y(g) + 3}" fill="#a8a8a8" font-size="10">${lbl(g)}</text>`).join("");
-    const id = "igg" + k;
-    ph.querySelector(".ph-chart").innerHTML =
-      `<defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".65" stop-color="#d62976"/><stop offset="1" stop-color="#962fbf"/></linearGradient>` +
-      `<linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d62976" stop-opacity=".28"/><stop offset="1" stop-color="#d62976" stop-opacity="0"/></linearGradient></defs>` +
-      grid + `<line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="#363636"/>` +
-      `<path d="${line} L${W} ${y(0)} L0 ${y(0)} Z" fill="url(#${id}f)"/>` +
-      `<path d="${line}" fill="none" stroke="url(#${id})" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>` +
-      `<circle cx="${W}" cy="${y(b)}" r="3.5" fill="#962fbf" stroke="#000" stroke-width="1.5"/>`;
-    ph.querySelector(".ph-chart").setAttribute("viewBox", `0 0 ${W + 24} ${H + top + 2}`);
-    ph.querySelector(".dates").textContent = `${ph.dataset.from} – ${ph.dataset.to}`;
-    ph.querySelector(".total").textContent = fmt(b);
-    ph.querySelector(".ph-delta").innerHTML = `<em>+${(((b - a) / a) * 100).toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%</em> vs ${ph.dataset.from}`;
-    ph.querySelector(".ph-gain").innerHTML = `<b>+${fmt(b - a)}</b>new followers`;
-    const d0 = new Date(ph.dataset.from + " 2026"), d1 = new Date(ph.dataset.to + " 2026");
-    const mid = new Date((d0.getTime() + d1.getTime()) / 2).toLocaleDateString("en-US", { month: "short", day: "numeric" });
-    ph.querySelector(".ph-x").innerHTML = `<span>${ph.dataset.from}</span><span>${mid}</span><span>${ph.dataset.to}</span>`;
+    svg.setAttribute("viewBox", `0 -16 ${W + R} ${T + H + 38}`);
+    svg.innerHTML = out;
   });
+
+  document.querySelectorAll(".ph-hours").forEach((el) => {
+    const v = el.dataset.v.split(" ").map(Number), l = el.dataset.l.split(" "), m = Math.max(...v);
+    el.innerHTML = v.map((n, i) => `<div><i style="height:${(n / m) * 100}%"></i><small>${l[i]}</small></div>`).join("");
+  });
+
 
   // Long-form slots: once a slot has data-src, show the real video with controls.
   document.querySelectorAll(".long[data-src]").forEach((f) => {
