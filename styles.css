@@ -139,23 +139,16 @@ h2 + .sub { margin-top: 0; }
 .quote small { display: block; font-size: 12px; color: var(--mute); }
 .quote.todo blockquote { color: var(--mute); font-style: italic; }
 
-/* workflow: one track, AI steps vs the hand-made step */
+/* workflow: one timeline of steps */
 .flow { list-style: none; margin: 0; padding: 30px 10px 28px; display: grid; grid-template-columns: repeat(5, 1fr); background: var(--card); border: 1px solid var(--line); border-radius: 20px; }
 .flow li { position: relative; padding: 0 20px; display: flex; flex-direction: column; align-items: flex-start; }
 .flow li::before { content: ""; position: absolute; top: 5px; left: 0; right: 0; height: 1px; background: var(--line); }
 .flow li:first-child::before { left: 25px; }
 .flow li:last-child::before { right: calc(100% - 25px); }
 .flow .dot { position: relative; display: block; width: 11px; height: 11px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px var(--card); }
-.flow .hand .dot { background: var(--card); border: 1.5px solid var(--ink); }
 .flow em { display: block; font-style: normal; font-size: 12px; color: var(--mute); letter-spacing: 0.06em; margin: 22px 0 6px; }
 .flow b { display: block; font-weight: 500; font-size: 16px; }
-.flow small { display: block; font-size: 13px; line-height: 1.5; color: var(--ink-2); margin: 4px 0 14px; }
-.flow .tag { display: inline-block; margin-top: auto; font-size: 10.5px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
-.flow .hand .tag { color: var(--ink); }
-.flow-key { display: flex; justify-content: center; gap: 22px; margin-top: 16px; font-size: 12px; color: var(--ink-2); }
-.flow-key span { display: inline-flex; align-items: center; gap: 7px; }
-.flow-key i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
-.flow-key .hand i { background: transparent; border: 1.5px solid var(--ink); }
+.flow small { display: block; font-size: 13px; line-height: 1.5; color: var(--ink-2); margin: 4px 0 0; }
 
 /* videos */
 .vids { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
@@ -206,7 +199,6 @@ footer { font-size: 12px; color: var(--mute); text-align: center; padding: 26px 
   .flow li:last-child::before { right: auto; bottom: auto; height: 5px; }
   .flow .dot { position: absolute; left: 0; top: 2px; }
   .flow em { margin: 0 0 2px; }
-  .flow small { margin-bottom: 8px; }
 }
 @media (max-width: 640px) {
   .views { grid-template-columns: 1fr; }
